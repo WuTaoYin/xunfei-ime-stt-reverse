@@ -1,8 +1,10 @@
 # 免费 STT（讯飞输入法逆向）
 
-本项目整理了讯飞输入法语音转文字（STT）的逆向成果，提供云端识别的 Python 客户端和 F6 本地引擎的研究记录。仓库附带网页测试台，用于验证实时识别和测量延迟。
+讯飞输入法（iFlytek Input Method / Xunfei IME）语音转文字的逆向实现。项目提供 Python 实时流式语音识别（STT / ASR）客户端，通过 WebSocket 发送 Opus 音频，支持普通话及多种方言，并附带网页延迟测试台和 Windows F6 本地引擎研究笔记。
 
 当你的授权凭据适用讯飞免费额度时，可在额度内免费调用。当前输入法端点的额度适用性和计费尚未实测。
+
+**English overview.** A reverse-engineered Python client for iFlytek Input Method speech-to-text. It streams Opus audio over WebSocket for real-time automatic speech recognition and includes a browser-based microphone latency benchmark. The repository also documents the Windows F6 EdgeEsr engine.
 
 ## 逆向实现
 
@@ -63,6 +65,12 @@ Windows 上还需要准备与 Python 位数一致的 `opus.dll`，放在项目�
 冷启动和复用 UID 的结果应分开比较。网络、音频长度、语言、服务负载和设备状态都会影响单次结果。
 
 本机用合成普通话音频完成了实时分帧验证。该次讯飞连接返回 1 条 final、没有 partial，结束帧到最终结果约 169 ms。讯飞服务可能只在结束后返回文本，页面仍按实时方式发送音频并在服务提供 partial 时显示中间文本。
+
+## 常见问题
+
+**讯飞输入法语音识别怎么接入 Python？** 实时识别从 `XunfeiStreamingSession` 入手，音频文件识别从 `XunfeiCloudASR` 入手。二次开发索引列出了 PCM 格式、流式消息和离线验证命令。 [二次开发索引](docs/DEVELOPMENT.md)
+
+**运行讯飞输入法 STT 需要安装输入法吗？** 云端客户端和网页测试台只需要 Python、Opus 和获授权的 API 配置。复现 Windows F6 本地引擎研究需要匹配版本的 DLL 和模型。 [本地引擎研究摘要](docs/EDGEESR.md)
 
 ## 安全与发布
 
