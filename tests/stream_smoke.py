@@ -24,8 +24,8 @@ def main():
     parser.add_argument("audio", help="16 kHz mono 16-bit PCM WAV")
     parser.add_argument(
         "--url",
-        default="ws://127.0.0.1:8788/live",
-        help="local streaming WebSocket URL",
+        default="ws://127.0.0.1:8790/live",
+        help="local streaming WebSocket URL (default: %(default)s)",
     )
     parser.add_argument("--language", default="mandarin")
     arguments = parser.parse_args()

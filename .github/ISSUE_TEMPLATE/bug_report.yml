@@ -1,0 +1,23 @@
+name: 问题反馈
+description: 报告启动、音频采集或识别失败
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 填写系统、Python 版本、浏览器和仓库提交号。
+      placeholder: Windows 11 / Python 3.12 / Edge / 提交号
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 复现步骤与预期结果
+      description: 说明使用了麦克风流式识别还是音频文件，对比预期和实际表现。
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 错误信息
+      description: 贴出已脱敏的错误码或日志。请移除 API 凭据、UID、带签名的 URL 和私人语音内容。
