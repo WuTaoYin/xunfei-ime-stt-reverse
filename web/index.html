@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f6">
+    <title>讯飞 STT 延迟实验台</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="讯飞 STT 延迟实验台首页">
+        <span class="brand-mark" aria-hidden="true">STT</span>
+        <span>讯飞 STT 延迟实验台</span>
+      </a>
+      <div id="provider-status" class="provider-status" role="status">
+        正在检查服务配置
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="test-panel" aria-labelledby="test-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LIVE STREAMING</p>
+            <h1 id="test-title">实时语音延迟测试</h1>
+          </div>
+          <label class="language-field" for="language-select">
+            <span>识别语言</span>
+            <select id="language-select">
+              <option value="mandarin">普通话</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="recorder">
+          <div class="level-meter" aria-label="麦克风输入电平">
+            <span id="level-bar"></span>
+          </div>
+          <button id="record-button" class="record-button" type="button" disabled>
+            <span id="record-button-label">开始</span>
+          </button>
+          <p id="record-caption" class="record-caption">等待服务配置</p>
+          <div class="record-meta">
+            <span id="record-timer">00:00</span>
+            <span id="record-source">麦克风</span>
+          </div>
+          <div class="file-row">
+            <label class="file-button" for="audio-file">
+              <span aria-hidden="true">＋</span>
+              整段音频对比
+            </label>
+            <input id="audio-file" type="file" accept="audio/*" disabled>
+            <span id="file-name" class="file-name">支持浏览器可解码的音频格式</span>
+          </div>
+        </div>
+
+        <div id="alert-box" class="alert-box" role="status" hidden></div>
+      </section>
+
+      <section class="results-panel" aria-labelledby="results-title">
+        <div class="panel-heading results-heading">
+          <div>
+            <p class="eyebrow">LATEST RUN</p>
+            <h2 id="results-title">本次结果</h2>
+          </div>
+          <span id="run-state" class="run-state">尚未测试</span>
+        </div>
+
+        <div class="metrics">
+          <div class="metric metric-primary">
+            <span class="metric-label">停止到出字</span>
+            <strong id="metric-total">--</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">首字返回</span>
+            <strong id="metric-first">--</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">停止后返回</span>
+            <strong id="metric-provider">--</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">上传音频</span>
+            <strong id="metric-audio">--</strong>
+          </div>
+        </div>
+
+        <div class="transcript-section">
+          <div class="section-heading">
+            <h3>识别文本</h3>
+            <span id="transcript-language">--</span>
+          </div>
+          <p id="transcript" class="transcript" aria-live="polite">
+            完成一次测试后显示识别结果
+          </p>
+        </div>
+
+        <div class="history-section">
+          <div class="section-heading">
+            <div>
+              <h3>测试记录</h3>
+              <span id="history-summary" class="history-summary">0 次测试</span>
+            </div>
+            <div class="history-actions">
+              <button id="export-button" class="quiet-button" type="button" disabled>
+                导出 CSV
+              </button>
+              <button id="clear-button" class="quiet-button" type="button" disabled>
+                清空
+              </button>
+            </div>
+          </div>
+          <div class="history-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">时间</th>
+                  <th scope="col">语言</th>
+                  <th scope="col">音频</th>
+                  <th scope="col">总延迟</th>
+                  <th scope="col">停止后返回</th>
+                </tr>
+              </thead>
+              <tbody id="history-body">
+                <tr class="empty-row">
+                  <td colspan="5">暂无测试记录</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="history-summary-row">
+            <span>中位延迟 <strong id="metric-median">--</strong></span>
+            <span>平均延迟 <strong id="metric-average">--</strong></span>
+            <span>最快 <strong id="metric-fastest">--</strong></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>音频只在测试时发送至讯飞识别服务</span>
+      <span id="server-label">本地服务</span>
+    </footer>
+  </body>
+</html>
